@@ -9,6 +9,6 @@ namespace HW15.Contract.IService
 {
    public interface IHotelRoomService
    {
-       ResultDto Add();
+       ResultDto Add(int capacity, int pricePerNight);
    }
 }

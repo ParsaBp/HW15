@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using HW15.Contract.IRepository;
 using HW15.Dto;
 using HW15.Entities;
+using HW15.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace HW15.Infrustructor.Repositories
@@ -25,7 +26,10 @@ namespace HW15.Infrustructor.Repositories
 
         }
 
-       
+        public bool CheckReservation(int reservationId)
+        {
+            return _context.Reservations.Any(r=>r.Id==reservationId);
+        }
 
         public List<UserReservationDto> GetUserReservations(int userId)
         {
@@ -45,6 +49,15 @@ namespace HW15.Infrustructor.Repositories
                 .ToList();
 
             return reservations;
+        }
+
+        public bool UpdateStatus(int reservationId, MyStatusEnum status)
+        {
+            _context.Reservations
+              .Where(c => c.Id == reservationId)
+                 .ExecuteUpdate(setters => setters
+                    .SetProperty(c => c.Status, status));
+            return true;
         }
     }
 }

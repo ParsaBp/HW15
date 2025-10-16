@@ -8,7 +8,7 @@ using HW15.Entities;
 
 namespace HW15.Infrustructor.Repositories
 {
-    public class RoomDetailRepository : IRoomDetail
+    public class RoomDetailRepository : IRoomDetailRepository
     {
         private readonly AppdbContext _appdb;
 

@@ -13,6 +13,7 @@ namespace HW15.Contract.IRepository
        bool CheckUsername(string username);
        LoginDto GetUserInfo(string username, string password);
        void Register(User user);
+        bool CheckUserId(int userId);
 
    }
 }

@@ -45,8 +45,6 @@ namespace HW15.Service
                 return new LoginDto { IsSuccess = true, Message = "Wellcome", Role = userinfo.Role, Id = userinfo.Id };
             }
 
-
-
         }
 
         public ResultDto Register(string username, string password , MyRoleEnum Role )

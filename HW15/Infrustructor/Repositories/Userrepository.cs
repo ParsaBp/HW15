@@ -18,6 +18,11 @@ namespace HW15.Infrustructor.Repositories
             _dContext = new AppdbContext();
         }
 
+        public bool CheckUserId(int userId)
+        {
+            return _dContext.Users.Any(u => u.Id == userId);
+        }
+
         public bool CheckUsername(string username)
         {
             return _dContext.Users.Any(u => u.UserName == username);

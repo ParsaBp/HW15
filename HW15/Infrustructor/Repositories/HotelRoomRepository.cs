@@ -9,7 +9,7 @@ using HW15.Entities;
 
 namespace HW15.Infrustructor.Repositories
 {
-   public class HotelRoomRepository : IHootelRoom
+   public class HotelRoomRepository : IHootelRoomRepository
    {
        private readonly AppdbContext _appdb;
 
@@ -21,6 +21,19 @@ namespace HW15.Infrustructor.Repositories
         {
             _appdb.HotelRooms.Add(room);
             _appdb.SaveChanges();
+        }
+
+        public bool CheckRoomId(int roomID)
+        {
+            return _appdb.HotelRooms.Any(r=>r.Id == roomID);
+        }
+
+        public int GetLastRoomNumber()
+        {
+            return _appdb.HotelRooms
+                .OrderByDescending(r => r.RoomNumber)
+                .Select(r => r.RoomNumber)
+                .FirstOrDefault();
         }
     }
 }

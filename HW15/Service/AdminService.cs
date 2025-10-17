@@ -40,9 +40,9 @@ namespace HW15.Service
                 CreatedAt = DateTime.Now,
                 RoomNumber=lastRoomNumber+1
             };
+            
 
-
-            _hotelRepo.Add(room);
+                _hotelRepo.Add(room);
 
             return new AdminDto { IsSuccess = true, Message = "ok", RoomId=room.Id };
 
